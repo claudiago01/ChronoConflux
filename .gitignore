@@ -1,0 +1,19 @@
+# Compilación
+out/
+out-test/
+*.class
+fuentes.txt
+
+# Partidas guardadas y clasificación locales
+saves/
+
+# IDE y sistema
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+nbproject/private/
+.DS_Store
+Thumbs.db

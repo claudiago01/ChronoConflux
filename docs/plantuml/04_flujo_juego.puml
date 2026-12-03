@@ -1,0 +1,51 @@
+@startuml 04_flujo_juego
+title ChronoConflux — Diagrama de actividad: flujo general del juego
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+
+start
+:Cargar catálogo de héroes, enemigos y reliquias
+(archivos de texto de data/);
+if (¿Datos válidos?) then (no)
+  :Mostrar error con archivo y línea;
+  stop
+endif
+repeat :Menú principal;
+  switch (Opción)
+  case (Instrucciones / Clasificación)
+    :Mostrar pantalla;
+  case (Seleccionar equipo)
+    :Elegir 3–5 héroes de 12;
+  case (Continuar)
+    :Cargar campaña serializada;
+  case (Iniciar partida)
+    if (¿Equipo elegido?) then (no)
+      :Elegir 3–5 héroes de 12;
+    endif
+    :Crear campaña;
+    repeat
+      :Cargar mapa de la misión (mision<i>n</i>.txt);
+      :Despliegue: elegir héroes según energía temporal;
+      :Aplicar sinergias de facción;
+      repeat
+        partition "Turno del jugador" {
+          repeat
+            :Seleccionar héroe;
+            :Mover / Atacar / Habilidad / Refuerzo / Guardar;
+            note right: Las acciones inválidas lanzan\nexcepciones que se muestran como avisos
+          repeat while (¿Termina el turno?) is (no)
+        }
+        partition "Turno de la máquina (javax.swing.Timer)" {
+          :Cada enemigo vivo actúa según su ComportamientoIA;
+        }
+        :Fin de ronda: tormentas, objetivo, regeneración;
+      repeat while (¿Misión en curso?) is (sí)
+      :Resumen de la misión (puntos, XP);
+    repeat while (¿Victoria y quedan misiones?) is (sí)
+    :Pedir nombre y guardar en la tabla de clasificación;
+  case (Salir)
+    stop
+  endswitch
+repeat while (¿Salir?) is (no)
+stop
+@enduml

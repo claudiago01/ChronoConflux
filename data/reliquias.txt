@@ -1,0 +1,11 @@
+# =====================================================================================
+#  ChronoConflux — Reliquias de Facción (habilidad extra que desbloquea el premio)
+# =====================================================================================
+#  Formato (10 campos):
+#  faccion;tipoHabilidad;nombre;potencia;alcance;radio;duracion;costePA;enfriamiento;descripcion
+# =====================================================================================
+
+ANTIGUO;BUFF_ATAQUE;Rugido Primigenio;4;0;1;2;1;3;El héroe y sus aliados adyacentes ganan +4 de ataque durante 2 turnos.
+MEDIEVAL;DANO_DIRECTO;Juicio del Acero;15;1;0;0;1;2;Golpe consagrado de 15 de potencia contra un enemigo adyacente.
+FUTURISTA;CURACION;Nanobots Reparadores;12;2;0;0;1;3;Enjambre de nanobots que restaura 12 de vida a un aliado.
+MISTICO;CONTROL;Paradoja Temporal;0;3;0;1;1;4;Encierra a un enemigo en un bucle: pierde su siguiente turno.

@@ -1,0 +1,52 @@
+@startuml 01_paquetes
+!pragma layout smetana
+title ChronoConflux — Diagrama de paquetes
+skinparam packageStyle folder
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+
+package "chronoconflux.app" as app {
+}
+package "chronoconflux.control" as control {
+}
+package "chronoconflux.vista" as vista {
+}
+package "chronoconflux.persistencia" as persistencia {
+}
+package "chronoconflux.modelo" as modelo {
+  package "tablero" as m_tablero
+  package "unidades" as m_unidades
+  package "habilidades" as m_habilidades
+  package "ia" as m_ia
+  package "premios" as m_premios
+  package "peligros" as m_peligros
+  package "objetivos" as m_objetivos
+  package "partida" as m_partida
+  package "excepciones" as m_excepciones
+}
+
+app ..> control : <<use>>
+app ..> vista : <<use>>
+app ..> persistencia : <<use>>
+control ..> vista : <<use>>
+control ..> modelo : <<use>>
+control ..> persistencia : <<use>>
+vista ..> modelo : <<use>> (solo lectura)
+persistencia ..> modelo : <<use>>
+
+m_partida ..> m_tablero
+m_partida ..> m_unidades
+m_partida ..> m_ia : implementa ContextoIA
+m_partida ..> m_premios : implementa ContextoPremio
+m_partida ..> m_objetivos : implementa ContextoObjetivo
+m_unidades ..> m_habilidades
+m_unidades ..> m_ia
+m_tablero ..> m_peligros
+m_tablero ..> m_premios
+m_partida ..> m_excepciones
+
+note bottom of modelo
+  El modelo no depende de vista, control ni persistencia:
+  comunica sus cambios mediante EventoJuego / ObservadorPartida.
+end note
+@enduml

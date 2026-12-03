@@ -1,0 +1,32 @@
+# =====================================================================================
+#  ChronoConflux: Fractures of Eternity — Catálogo de héroes (12, tres por facción)
+# =====================================================================================
+#  Formato (21 campos separados por ';'):
+#  id;nombre;titulo;faccion;rol;vida;ataque;defensa;movimiento;alcance;costeEnergia;personalidad;
+#  tipoHabilidad;nombreHabilidad;potencia;alcanceHab;radio;duracion;costePA;enfriamiento;descripcionHab
+#
+#  faccion: ANTIGUO | MEDIEVAL | FUTURISTA | MISTICO
+#  rol:     TANQUE | DANO | SOPORTE | CONTROL
+#  tipoHabilidad: DANO_DIRECTO | CURACION | BUFF_DEFENSA | BUFF_ATAQUE | PASIVA | CONTROL
+#  alcanceHab 0 = centrada en el propio héroe, radio 0 = un único objetivo.
+# =====================================================================================
+
+# --- Antiguo -------------------------------------------------------------------------
+H01;Aria, la Chamán de los Glaciares;Chamán de los Glaciares;ANTIGUO;SOPORTE;26;6;2;3;3;3;Serena y paciente, escucha el hielo eterno que recuerda cada era.;CONTROL;Ventisca Glacial;0;3;1;1;2;3;Congela a los enemigos de un área: pierden su siguiente turno.
+H02;Kaelthar, el Guerrero Solar;Guerrero Solar;ANTIGUO;TANQUE;44;8;5;2;1;4;Orgulloso hijo del primer amanecer, nunca retrocede.;PASIVA;Corazón del Sol;4;0;0;0;0;0;Regenera 4 de vida al comenzar cada uno de sus turnos.
+H03;Tahmuk, el Arquero de Obsidiana;Arquero de Obsidiana;ANTIGUO;DANO;24;9;1;3;4;3;Cazador silencioso que lee el viento de los desiertos fósiles.;DANO_DIRECTO;Flecha de Obsidiana;14;5;0;0;1;2;Disparo perforante de largo alcance contra un enemigo.
+
+# --- Medieval ------------------------------------------------------------------------
+H04;Sir Gareth, el Caballero de la Rosa;Caballero de la Rosa;MEDIEVAL;TANQUE;40;8;6;2;1;4;Noble y protector, juró defender a los débiles en todas las eras.;BUFF_DEFENSA;Égida de la Rosa;4;0;1;2;1;3;Levanta su escudo: él y los aliados adyacentes ganan +4 de defensa durante 2 turnos.
+H05;Isolde, la Sanadora del Claustro;Sanadora del Claustro;MEDIEVAL;SOPORTE;24;5;2;3;2;3;Compasiva y firme, sus plegarias cierran heridas del tiempo.;CURACION;Plegaria del Alba;14;3;0;0;1;2;Restaura 14 de vida a un aliado (o a sí misma).
+H06;Rowan, el Ballestero Errante;Ballestero Errante;MEDIEVAL;DANO;28;10;2;3;3;3;Mercenario burlón con corazón de oro y puntería infalible.;BUFF_ATAQUE;Grito de Batalla;4;0;2;2;1;3;Arenga a los aliados cercanos (radio 2): +4 de ataque durante 2 turnos.
+
+# --- Futurista -----------------------------------------------------------------------
+H07;Neon-7, el Ciborg Renegado;Ciborg Renegado;FUTURISTA;DANO;30;11;2;4;2;4;Antiguo soldado de Oblivion que reescribió su propio código.;DANO_DIRECTO;Descarga de Plasma;16;3;0;0;1;2;Proyectil de plasma de alto daño contra un enemigo.
+H08;Vex, la Ingeniera de Drones;Ingeniera de Drones;FUTURISTA;SOPORTE;22;6;2;3;3;2;Genio inquieto que habla más con sus drones que con la gente.;BUFF_ATAQUE;Sobrecarga Táctica;5;3;0;2;1;2;Un dron potencia a un aliado: +5 de ataque durante 2 turnos.
+H09;Titan-X, el Bastión Mecánico;Bastión Mecánico;FUTURISTA;TANQUE;48;7;6;2;1;4;Mecha centinela de pocas palabras y lógica implacable.;DANO_DIRECTO;Onda de Choque;9;0;1;0;2;3;Golpea el suelo y daña a todos los enemigos adyacentes.
+
+# --- Místico -------------------------------------------------------------------------
+H10;Elysia, la Guardiana del Tiempo;Guardiana del Tiempo;MISTICO;CONTROL;26;7;2;3;2;3;Enigmática custodia del reloj primordial, habla en futuros posibles.;CONTROL;Detener el Tiempo;0;4;0;1;1;3;Congela el tiempo de un enemigo: pierde su siguiente turno.
+H11;Morwen, la Oráculo Estelar;Oráculo Estelar;MISTICO;SOPORTE;24;6;2;3;3;3;Lee las constelaciones de mil realidades, tranquila y misteriosa.;CURACION;Lluvia Estelar;9;2;1;0;2;3;Polvo de estrellas que cura 9 de vida a los aliados de un área.
+H12;Zarak, el Hechicero del Vacío;Hechicero del Vacío;MISTICO;DANO;22;8;1;3;3;3;Ambicioso estudioso del vacío que juega con fuerzas prohibidas.;DANO_DIRECTO;Colapso del Vacío;12;4;1;0;2;3;Implosión que daña a todos los enemigos de un área.

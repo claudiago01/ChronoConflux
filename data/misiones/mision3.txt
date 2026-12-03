@@ -1,0 +1,31 @@
+# =====================================================================================
+#  Misión 3 — Umbral de Oblivion (resistencia final)
+# =====================================================================================
+nombre=Umbral de Oblivion
+descripcion=Las facciones corrompidas convergen en el umbral donde Oblivion Core devora realidades. El Heraldo de Oblivion dirige el asalto. Resiste 7 rondas hasta que la fractura se cierre, o derrota a todo su ejército.
+objetivo=SOBREVIVIR;7
+
+consejo=El Heraldo de Oblivion ataca desde lejos y huye del cuerpo a cuerpo: acórralo con varios héroes.
+consejo=Los tanques en ruinas o bosques aguantan mucho más. Protege a tus héroes de soporte.
+consejo=Las habilidades de control (aturdir) son clave para frenar a los Espectros del Vacío.
+
+enemigo=E06;0;4
+enemigo=E05;1;1
+enemigo=E05;1;6
+enemigo=E01;2;3
+enemigo=E04;0;2
+enemigo=E02;2;6
+
+premio=FRAGMENTO;VIDA;5;1
+premio=RELIQUIA;4;4
+premio=VIAL;6;3
+
+mapa=
+A . . R . . . A
+. . T . . T . .
+. B . . Z . . .
+. . . G . . B .
+M . . . . . . M
+. . R . . G . .
+. B . . . . R .
+. . H H H H H .

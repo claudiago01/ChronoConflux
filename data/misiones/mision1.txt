@@ -1,0 +1,33 @@
+# =====================================================================================
+#  Misión 1 — Ruinas del Primer Eón (escenario de introducción)
+# =====================================================================================
+#  Símbolos: . llanura  B bosque(+1 def)  R ruinas(+2 def)  M muro  A río (intransitables)
+#            H despliegue de héroes  T tormenta temporal  G grieta de realidad  Z zona inestable
+# =====================================================================================
+nombre=Ruinas del Primer Eón
+descripcion=La primera fractura se abrió sobre una ciudad anterior a la escritura. Una avanzadilla de Oblivion Core intenta anclarla al presente. Expulsa a los invasores y estabiliza la línea temporal.
+objetivo=ELIMINAR
+
+consejo=Haz clic en un héroe para seleccionarlo. Las casillas azules muestran adónde puede saltar (1 PA).
+consejo=Cada héroe tiene 2 puntos de acción (PA) por turno: moverse y atacar cuestan 1 PA cada uno.
+consejo=Los enemigos al alcance se marcan en rojo: haz clic sobre ellos para atacar. Bosques y ruinas dan defensa.
+consejo=Pulsa el botón de habilidad (o la tecla 1) para usar el poder especial del héroe. Tiene enfriamiento.
+consejo=Pisa las gemas para recoger premios. ¡Cuidado con la tormenta temporal: daña al final de la ronda!
+consejo=Agrupar héroes de la misma facción activa sinergias. Pulsa ESPACIO para terminar el turno.
+
+enemigo=E03;1;4
+enemigo=E02;0;6
+enemigo=E01;3;6
+
+premio=FRAGMENTO;ATAQUE;4;2
+premio=VIAL;2;1
+
+mapa=
+. . B . . R . .
+. B . . . . . B
+. . . M . . . .
+. T . M . . R .
+. . . . . Z . .
+H . B . . . . .
+H H . . R . . A
+H H . . . . . A

@@ -1,0 +1,31 @@
+# =====================================================================================
+#  Misión 2 — Laboratorio del Futuro Roto (captura del núcleo)
+# =====================================================================================
+nombre=Laboratorio del Futuro Roto
+descripcion=En el año 3127 un laboratorio cronal alimenta a Oblivion Core con un núcleo de energía robado. Toma el Núcleo (casilla dorada) y mantenlo bajo control al final de 2 rondas, o destruye a todos sus defensores.
+objetivo=CAPTURAR;1;6;2
+
+consejo=El Núcleo cuenta como controlado si un héroe está encima al terminar la ronda.
+consejo=Las grietas de realidad (G) inmovilizan durante un turno: podrás atacar, pero no moverte.
+consejo=Las zonas inestables (Z) reducen un 30 % el ataque de quien está en ellas.
+consejo=Si tienes energía temporal sobrante, el botón Refuerzo trae a un héroe de la reserva.
+
+enemigo=E04;1;5
+enemigo=E03;2;3
+enemigo=E03;3;6
+enemigo=E05;0;1
+enemigo=E02;0;7
+
+premio=RELIQUIA;5;3
+premio=VIAL;3;1
+premio=FRAGMENTO;DEFENSA;4;7
+
+mapa=
+. . . M . . . .
+. G . M . . . .
+. . . . . T . B
+B . Z . . . . .
+. . . . M M . .
+. R . . . . Z .
+H H . . . . . .
+H H H . B . . .

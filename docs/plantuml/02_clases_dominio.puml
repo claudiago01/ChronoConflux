@@ -1,0 +1,310 @@
+@startuml 02_clases_dominio
+!pragma layout smetana
+title ChronoConflux — Diagrama de clases del dominio (paquete modelo)
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+hide empty members
+
+interface Identificable {
+  +getId() : String
+}
+
+abstract class Unidad {
+  +{static} PA_POR_TURNO : int = 2
+  -id : String
+  -nombre : String
+  -faccion : Faccion
+  -rol : Rol
+  -vida : int
+  -vidaMax : int
+  -ataqueBase : int
+  -defensaBase : int
+  -movimiento : int
+  -alcance : int
+  -puntosAccion : int
+  -posicion : Coordenada
+  +getAtaque() : int
+  +getDefensa() : int
+  +recibirDano(cantidad : int) : int
+  +curar(cantidad : int) : int
+  +gastarPuntosAccion(n : int)
+  +agregarEfecto(e : EfectoTemporal)
+  +iniciarTurno()
+  +finalizarTurno()
+  +regeneracionInicioTurno() : int
+  +{abstract} esHeroe() : boolean
+}
+
+class Heroe {
+  -titulo : String
+  -costeEnergia : int
+  -nivel : int
+  -experiencia : int
+  -nivelSinergia : int
+  -tieneReliquia : boolean
+  +ganarExperiencia(xp : int) : boolean
+  +aplicarFragmento(e : Estadistica)
+  +aprenderReliquia(h : Habilidad) : boolean
+  +getMultiplicadorDano() : double
+}
+
+class Enemigo {
+  -recompensaXp : int
+  -puntoGuardia : Coordenada
+  +actuar(ctx : ContextoIA)
+}
+
+class EfectoTemporal {
+  -tipo : TipoEfecto
+  -valor : int
+  -turnosRestantes : int
+}
+
+enum Faccion {
+  ANTIGUO
+  MEDIEVAL
+  FUTURISTA
+  MISTICO
+  ANTIGUO_CORROMPIDO
+  FUTURISTA_HOSTIL
+  MISTICO_OSCURO
+}
+enum Rol {
+  TANQUE
+  DANO
+  SOPORTE
+  CONTROL
+}
+enum TipoEfecto {
+  BUFF_ATAQUE
+  BUFF_DEFENSA
+  INMOVILIZADO
+  ATURDIDO
+}
+class Sinergias <<utility>> {
+  +{static} aplicar(heroes : List<Heroe>)
+  +{static} describirActivas(heroes) : List<String>
+}
+
+interface Habilidad {
+  +getTipo() : TipoHabilidad
+  +getAlcance() : int
+  +getRadio() : int
+  +getCostePA() : int
+  +estaDisponible() : boolean
+  +afectaAliados() : boolean
+  +aplicar(usuario : Unidad, objetivo : Unidad) : int
+  +efectoPasivo(propietario : Unidad) : int
+  +copiar() : Habilidad
+}
+abstract class HabilidadBase {
+  -potencia : int
+  -enfriamientoRestante : int
+  #potenciaEfectiva(u : Unidad) : int
+}
+class DanoDirecto
+class Curacion
+class BuffDefensa
+class BuffAtaque
+class Pasiva
+class Control
+enum TipoHabilidad {
+  DANO_DIRECTO
+  CURACION
+  BUFF_DEFENSA
+  BUFF_ATAQUE
+  PASIVA
+  CONTROL
+  +crear(...) : Habilidad
+}
+
+interface ComportamientoIA {
+  +actuar(e : Enemigo, ctx : ContextoIA)
+}
+interface ContextoIA {
+  +getTablero() : Tablero
+  +getHeroesVivos() : List<Heroe>
+  +moverUnidad(u, destino)
+  +atacar(atacante, objetivo)
+}
+abstract class ComportamientoBase
+class Perseguir
+class MantenerDistancia
+class DefenderPosicion
+
+class Tablero {
+  +{static} TAMANO : int = 8
+  +colocar(u : Unidad, c : Coordenada)
+  +mover(u : Unidad, c : Coordenada)
+  +retirar(u : Unidad)
+  +coordenadasEnRango(o : Coordenada, r : int) : List<Coordenada>
+}
+class Casilla {
+  -zonaDespliegue : boolean
+  +estaLibre() : boolean
+}
+class Coordenada <<inmutable>> {
+  -fila : int
+  -columna : int
+  +distancia(o : Coordenada) : int
+}
+enum Terreno {
+  LLANURA
+  BOSQUE
+  RUINAS
+  MURO
+  AGUA
+}
+
+interface Peligro {
+  +alEntrar(u : Unidad) : String
+  +danoFinRonda() : int
+  +modificadorAtaque() : double
+}
+class TormentaTemporal
+class GrietaRealidad
+class ZonaInestable
+
+interface Premio {
+  +aplicar(h : Heroe, ctx : ContextoPremio) : String
+}
+interface ContextoPremio {
+  +agregarEnergia(n : int)
+}
+class FragmentoRealidad
+class VialEnergia
+class ReliquiaFaccion
+
+interface ObjetivoMision {
+  +cumplido(ctx : ContextoObjetivo) : boolean
+  +alFinalizarRonda(ctx)
+}
+interface ContextoObjetivo
+class EliminarEnemigos
+class SobrevivirRondas
+class CapturarPosicion
+
+class Campana {
+  -misionActual : int
+  -energiaMaxima : int
+  -puntuacion : int
+  +iniciarMision(m : Mision, sel : List<Heroe>) : Partida
+  +registrarResultado()
+}
+class Partida {
+  -estado : EstadoPartida
+  -energia : int
+  -puntos : int
+  +moverUnidad(u, destino)
+  +atacar(a, objetivo)
+  +usarHabilidad(u, h, centro)
+  +desplegarRefuerzo(h : Heroe)
+  +finalizarTurnoJugador()
+  +ejecutarTurnoEnemigo(e : Enemigo)
+  +finalizarTurnoMaquina()
+}
+class GestorTurnos {
+  -ronda : int
+  -fase : Fase
+  +comenzarFase(f : Fase, bando : List<? extends Unidad>)
+  +terminarFase(bando : List<? extends Unidad>)
+}
+class Mision {
+  -nombre : String
+  -consejos : List<String>
+}
+class Combate <<utility>> {
+  +{static} calcularDano(a, d, t) : int
+}
+interface ObservadorPartida {
+  +notificar(e : EventoJuego)
+}
+class EventoJuego <<inmutable>>
+enum Fase {
+  JUGADOR
+  MAQUINA
+}
+enum EstadoPartida {
+  EN_CURSO
+  VICTORIA
+  DERROTA
+}
+
+class ChronoException
+class AccionInvalidaException
+class MovimientoInvalidoException
+class ObjetivoInvalidoException
+class PuntosAccionInsuficientesException
+class HabilidadNoDisponibleException
+class DespliegueException
+class DatosInvalidosException
+class PersistenciaException
+
+' --- herencia e implementación
+Identificable <|.. Unidad
+Unidad <|-- Heroe
+Unidad <|-- Enemigo
+Habilidad <|.. HabilidadBase
+HabilidadBase <|-- DanoDirecto
+HabilidadBase <|-- Curacion
+HabilidadBase <|-- BuffDefensa
+HabilidadBase <|-- BuffAtaque
+HabilidadBase <|-- Pasiva
+HabilidadBase <|-- Control
+ComportamientoIA <|.. ComportamientoBase
+ComportamientoBase <|-- Perseguir
+ComportamientoBase <|-- MantenerDistancia
+ComportamientoBase <|-- DefenderPosicion
+Peligro <|.. TormentaTemporal
+Peligro <|.. GrietaRealidad
+Peligro <|.. ZonaInestable
+Premio <|.. FragmentoRealidad
+Premio <|.. VialEnergia
+Premio <|.. ReliquiaFaccion
+ObjetivoMision <|.. EliminarEnemigos
+ObjetivoMision <|.. SobrevivirRondas
+ObjetivoMision <|.. CapturarPosicion
+ContextoIA <|.. Partida
+ContextoPremio <|.. Partida
+ContextoObjetivo <|.. Partida
+Exception <|-- ChronoException
+ChronoException <|-- AccionInvalidaException
+ChronoException <|-- DatosInvalidosException
+ChronoException <|-- PersistenciaException
+AccionInvalidaException <|-- MovimientoInvalidoException
+AccionInvalidaException <|-- ObjetivoInvalidoException
+AccionInvalidaException <|-- PuntosAccionInsuficientesException
+AccionInvalidaException <|-- HabilidadNoDisponibleException
+AccionInvalidaException <|-- DespliegueException
+
+' --- composición, agregación y asociación
+Campana "1" *-- "0..1" Partida : partida actual
+Campana "1" o-- "3..5" Heroe : equipo
+Partida "1" *-- "1" GestorTurnos
+Partida "1" *-- "1" Mision
+Partida "1" o-- "1..5" Heroe : desplegados
+Partida "1" o-- "0..*" Heroe : reserva
+Partida ..> ObservadorPartida : notifica
+Partida ..> EventoJuego : crea
+Partida ..> Combate
+Mision "1" *-- "1" Tablero
+Mision "1" *-- "1" ObjetivoMision
+Mision "1" o-- "1..*" Enemigo
+Tablero "1" *-- "64" Casilla
+Casilla "1" *-- "1" Coordenada
+Casilla --> "1" Terreno
+Casilla --> "0..1" Unidad : ocupante
+Casilla *-- "0..1" Peligro
+Casilla *-- "0..1" Premio
+Unidad "1" *-- "1..*" Habilidad
+Unidad "1" *-- "0..*" EfectoTemporal
+Unidad --> Faccion
+Unidad --> Rol
+Enemigo --> "1" ComportamientoIA : estrategia
+HabilidadBase ..> TipoHabilidad
+TipoHabilidad ..> HabilidadBase : <<create>>
+Heroe ..> Sinergias
+GestorTurnos --> Fase
+Partida --> EstadoPartida
+@enduml

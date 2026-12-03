@@ -1,0 +1,154 @@
+@startuml 03_clases_vista_control
+!pragma layout smetana
+title ChronoConflux — Clases de vista, control y persistencia
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName SansSerif
+hide empty members
+
+package app {
+  class Main {
+    +{static} main(args : String[])
+  }
+  class DemoConsola {
+    +{static} main(args : String[])
+  }
+}
+
+package control {
+  class ControladorAplicacion {
+    -equipoIds : List<String>
+    -campana : Campana
+    +iniciar()
+    +mostrarMenu()
+    +guardarPartida()
+    +misionTerminada(p : Partida)
+    +abandonarPartida()
+  }
+  class ControladorPartida {
+    -seleccionado : Heroe
+    -modo : ModoAccion
+    -temporizadorIA : javax.swing.Timer
+    +comenzar(p : Partida, encabezado : String)
+    +puedeInteractuar() : boolean
+    +notificar(e : EventoJuego)
+    +casillaPulsada(c : Coordenada, secundario : boolean)
+    +accion(a : AccionJuego)
+  }
+  enum ModoAccion {
+    MOVER
+    ATACAR
+    HABILIDAD
+  }
+}
+
+package vista {
+  class VentanaPrincipal <<JFrame>> {
+    -tarjetas : CardLayout
+    +mostrar(tarjeta : String)
+    +dialogoDespliegue(...) : List<Heroe>
+  }
+  class PanelMenu <<JPanel>>
+  class PanelSeleccionEquipo <<JPanel>>
+  class PanelPartida <<JPanel>>
+  class PanelTablero <<JPanel>> {
+    +{static} TAM : int
+    +setMarcas(...)
+  }
+  class PanelInfo <<JPanel>> {
+    +actualizar(p, encabezado, activa, inspeccionada)
+  }
+  class PanelInstrucciones <<JPanel>>
+  class PanelClasificacion <<JPanel>>
+  class DialogoDespliegue <<JDialog>>
+  class Animador {
+    -temporizador : javax.swing.Timer
+    +deslizar(id, desde, hasta)
+    +textoFlotante(c, texto, color)
+  }
+  class DibujanteUnidades <<utility>>
+  class GestorSonido {
+    -clips : Map<Efecto, Clip>
+    +reproducir(e : Efecto)
+  }
+  class BotonChrono <<JButton>>
+  class Paleta <<utility>>
+  interface OyenteTablero {
+    +casillaPulsada(c, secundario)
+    +casillaSobrevolada(c)
+  }
+  interface OyenteAcciones {
+    +accion(a : AccionJuego)
+  }
+  enum AccionJuego
+}
+
+package persistencia {
+  class "Repositorio<T extends Identificable>" as Repositorio {
+    -elementos : Map<String, T>
+    +agregar(e : T)
+    +buscar(id : String) : Optional<T>
+    +filtrar(p : Predicate<? super T>) : List<T>
+    +ordenados(c : Comparator<? super T>) : List<T>
+  }
+  class LectorCatalogo <<utility>> {
+    +{static} cargarHeroes(p : Path) : Repositorio<Heroe>
+    +{static} cargarEnemigos(p : Path) : Repositorio<Enemigo>
+    +{static} cargarReliquias(p : Path) : Map<Faccion, Habilidad>
+  }
+  class LectorMisiones <<utility>> {
+    +{static} cargar(p, n, enemigos, reliquias) : Mision
+  }
+  class GestorGuardado <<utility>> {
+    +{static} guardar(c : Campana, p : Path)
+    +{static} cargar(p : Path) : Campana
+  }
+  class TablaClasificacion {
+    +agregar(e : EntradaClasificacion) : int
+    +cargar()
+    +guardar()
+  }
+  class EntradaClasificacion <<Comparable>>
+  class Rutas <<utility>>
+}
+
+package modelo <<Frame>> {
+  class Partida
+  class Campana
+  interface ObservadorPartida
+}
+
+Main ..> ControladorAplicacion : crea
+ControladorAplicacion "1" *-- "1" ControladorPartida
+ControladorAplicacion "1" *-- "1" VentanaPrincipal
+ControladorAplicacion "1" *-- "1" GestorSonido
+ControladorAplicacion --> "0..1" Campana
+ControladorAplicacion o-- "1" TablaClasificacion
+ControladorAplicacion ..> LectorCatalogo
+ControladorAplicacion ..> LectorMisiones
+ControladorAplicacion ..> GestorGuardado
+ControladorAplicacion o-- Repositorio
+ControladorPartida ..|> ObservadorPartida
+ControladorPartida ..|> OyenteTablero
+ControladorPartida ..|> OyenteAcciones
+ControladorPartida --> "0..1" Partida
+ControladorPartida --> PanelPartida
+ControladorPartida --> ModoAccion
+VentanaPrincipal *-- PanelMenu
+VentanaPrincipal *-- PanelSeleccionEquipo
+VentanaPrincipal *-- PanelPartida
+VentanaPrincipal *-- PanelInstrucciones
+VentanaPrincipal *-- PanelClasificacion
+VentanaPrincipal ..> DialogoDespliegue : crea
+PanelPartida *-- PanelTablero
+PanelPartida *-- PanelInfo
+PanelPartida *-- "9" BotonChrono
+PanelPartida --> OyenteAcciones
+PanelTablero *-- Animador
+PanelTablero --> OyenteTablero
+PanelTablero ..> DibujanteUnidades
+PanelTablero ..> Partida : lee
+PanelInfo ..> Partida : lee
+TablaClasificacion o-- "0..10" EntradaClasificacion
+GestorGuardado ..> Campana : serializa
+@enduml

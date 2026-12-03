@@ -1,0 +1,16 @@
+# =====================================================================================
+#  ChronoConflux — Fuerzas de Oblivion Core (6 enemigos, dos por facción enemiga)
+# =====================================================================================
+#  Formato (12 campos):
+#  id;nombre;faccion;rol;vida;ataque;defensa;movimiento;alcance;comportamiento;xp;descripcion
+#
+#  faccion: ANTIGUO_CORROMPIDO | FUTURISTA_HOSTIL | MISTICO_OSCURO
+#  comportamiento: PERSEGUIR | MANTENER_DISTANCIA | DEFENDER
+# =====================================================================================
+
+E01;Gólem de Ámbar Corrupto;ANTIGUO_CORROMPIDO;TANQUE;34;8;4;2;1;DEFENDER;40;Guardián de piedra viva infectado por la entropía, protege su territorio.
+E02;Chamán Hueco;ANTIGUO_CORROMPIDO;CONTROL;20;8;1;3;3;MANTENER_DISTANCIA;35;Sacerdote vaciado por Oblivion que lanza maldiciones a distancia.
+E03;Dron Cazador;FUTURISTA_HOSTIL;DANO;18;9;1;4;1;PERSEGUIR;30;Enjambre autónomo que persigue cualquier firma temporal.
+E04;Centinela Omega;FUTURISTA_HOSTIL;TANQUE;36;10;4;1;3;DEFENDER;50;Torreta blindada que custodia los núcleos de energía.
+E05;Espectro del Vacío;MISTICO_OSCURO;DANO;22;11;1;4;1;PERSEGUIR;40;Eco de un héroe borrado de la historia, sediento de realidad.
+E06;Heraldo de Oblivion;MISTICO_OSCURO;CONTROL;40;12;3;2;3;MANTENER_DISTANCIA;80;Voz de Oblivion Core, dobla el tiempo para castigar desde lejos.
